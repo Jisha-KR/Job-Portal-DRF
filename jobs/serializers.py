@@ -16,5 +16,5 @@ class ApplicationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Application
-        fields = ['id', 'job', 'job_title', 'applicant', 'applicant_name', 'resume_link', 'cover_letter', 'status', 'applied_at']
+        fields = ['id', 'job', 'job_title', 'applicant', 'applicant_name', 'resume', 'cover_letter', 'status', 'applied_at']
         read_only_fields = ['applicant', 'applied_at', 'status']
