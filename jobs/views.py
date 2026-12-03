@@ -52,3 +52,17 @@ class JobViewSet(viewsets.ModelViewSet):
         # Seeker: jobs I applied to
         apps = Application.objects.filter(applicant=request.user).order_by('-applied_at')
         return Response(ApplicationSerializer(apps, many=True).data)
+
+    @action(detail=True, methods=['get'], url_path='applications', permission_classes=[permissions.IsAuthenticated])
+    def job_applications(self, request, pk=None):
+        job = self.get_object()
+        
+        # Only the employer who posted this job can see applicants
+        if job.posted_by != request.user:
+            return Response(
+                {"detail": "Only the job poster can view applications."},
+                status=403
+            )
+        
+        apps = Application.objects.filter(job=job).order_by('-applied_at')
+        return Response(ApplicationSerializer(apps, many=True).data)
