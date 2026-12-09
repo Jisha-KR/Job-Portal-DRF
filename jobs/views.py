@@ -139,7 +139,7 @@ class JobViewSet(viewsets.ModelViewSet):
         app = Application.objects.create(
             job=job,
             applicant=request.user,
-            resume=request.data.get('resume', ''),
+            resume=request.FILES.get('resume'),
             cover_letter=request.data.get('cover_letter', '')
         )
         return Response(ApplicationSerializer(app).data, status=status.HTTP_201_CREATED)
