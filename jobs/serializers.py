@@ -12,9 +12,13 @@ class JobSerializer(serializers.ModelSerializer):
 
 class ApplicationSerializer(serializers.ModelSerializer):
     job_title = serializers.ReadOnlyField(source='job.title')
+    company = serializers.CharField(source='job.company', read_only=True)
+    location = serializers.CharField(source='job.location', read_only=True)
+    salary = serializers.CharField(source='job.salary', read_only=True)
+
     applicant_name = serializers.ReadOnlyField(source='applicant.full_name')
 
     class Meta:
         model = Application
-        fields = ['id', 'job', 'job_title', 'applicant', 'applicant_name', 'resume', 'cover_letter', 'status', 'applied_at']
+        fields = ['id', 'job', 'job_title','company', 'location', 'salary', 'applicant', 'applicant_name', 'resume', 'cover_letter', 'status', 'applied_at']
         read_only_fields = ['applicant', 'applied_at', 'status']
