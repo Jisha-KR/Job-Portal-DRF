@@ -11,6 +11,7 @@ class Job(models.Model):
     posted_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='posted_jobs')
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
+    deadline = models.DateField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.title} at {self.company}"
@@ -34,3 +35,11 @@ class Application(models.Model):
 
     def __str__(self):
         return f"{self.applicant.email} -> {self.job.title}"
+
+
+class SavedJob(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    job = models.ForeignKey(Job, on_delete=models.CASCADE)
+    saved_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        unique_together = ('user', 'job') # Can't save same job twice    
